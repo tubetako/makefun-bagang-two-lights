@@ -115,7 +115,7 @@ function drawFightHud(ctx, state) {
   if (state.phase !== 'fighting') return;
   const f = state.fight;
   const x = 420, y = 138, w = 430;
-  panel(ctx, x - 16, y - 40, w + 32, 118, 0.86);
+  panel(ctx, x - 16, y - 40, w + 32, 134, 0.86);
   const sp = state.fish.species;
   text(ctx, `${sp.name} on the line!`, x + w / 2, y - 14, 19, '#ffffff', '800', 'center');
   // Tension bar with green sweet zone
@@ -138,9 +138,12 @@ function drawFightHud(ctx, state) {
   ctx.restore();
   text(ctx, `${f.distance.toFixed(0)} m · fish stamina ${Math.round(f.stamina)}%`, x + w / 2, y + 64, 13, '#eaf6ff', '600', 'center');
   if (f.surgeWarn > 0) {
-    text(ctx, '⚠ IT WILL RUN — LET GO!', x + w / 2, y + 88 - 62, 17, '#ffd166', '800', 'center');
+    // The line sings a half-second before the run: the readable telegraph.
+    text(ctx, '⚠ IT WILL RUN — LET GO!', x + w / 2, y + 88, 17, '#ffd166', '800', 'center');
   } else if (f.surge > 0) {
-    text(ctx, 'IT RUNS! Hold only if tension is low…', x + w / 2, y + 26 - 62 + 62, 13, '#ffb3b3', '700', 'center');
+    text(ctx, 'IT RUNS! Hold only if tension is low…', x + w / 2, y + 88, 13, '#ffb3b3', '700', 'center');
+  } else {
+    text(ctx, 'Hold to reel · keep tension in the green', x + w / 2, y + 88, 12.5, '#9fd8ef', '600', 'center');
   }
 }
 
